@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jojo’s 2027</title>
+<meta name="claude:search" content="A calm 2027 life planner with Today, Calendar and Someday pages. Tick off to-dos and habits to grow a small plant, note your mood, and keep a list of things to try. Soft sage colors.">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6eee8;--card:#fbfdfb;--ink:#24403a;--soft:#587069;--sage:#4f7d6b;--on:#fff;--line:#c9d9d0;--sun:#f2c66d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14211e;--card:#1d2e29;--ink:#e4efe9;--soft:#a3bab1;--sage:#8fc0a9;--on:#14211e;--line:#34493f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14211e;--card:#1d2e29;--ink:#e4efe9;--soft:#a3bab1;--sage:#8fc0a9;--on:#14211e;--line:#34493f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:24px 16px 40px}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:2.1rem}h2{font-size:1.3rem;margin-bottom:10px}
+p{margin:4px 0;color:var(--soft)}
+.hero{display:flex;gap:12px;align-items:end;margin-bottom:16px}.hero div{flex:1}
+svg{width:100px;height:120px;flex:none}
+nav,.row{display:flex;gap:8px;flex-wrap:wrap}
+nav{margin-bottom:16px}
+button,input{font:inherit;border:1px solid var(--line);border-radius:12px;padding:9px 14px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--sage);color:var(--on);border-color:var(--sage)}
+input{min-width:0;flex:1}
+:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+section{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px}
+ul{list-style:none;padding:0;margin:0 0 10px}
+li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+li label{flex:1;display:flex;gap:10px;align-items:center;overflow-wrap:anywhere}
+li input[type=checkbox]{flex:none;width:20px;height:20px;accent-color:var(--sage)}
+li button{border:0;background:none;color:var(--soft)}
+.word{border:0;border-bottom:1px dashed var(--soft);border-radius:0;background:none;padding:0;width:100%}
+:root{--bg:#cfe6fb;--card:rgba(255,255,255,.68);--ink:#1f3358;--soft:#4c6188;--sage:#3d62a8;--line:rgba(80,120,180,.28);--sky1:#8fc2f4;--sky2:#ffd9e2;--cloud:#fff;--hill1:#b9c8f0;--hill2:#94addf}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111b3a;--card:rgba(36,50,92,.74);--ink:#eef2ff;--soft:#b4c0e4;--sage:#a9c4ff;--line:rgba(180,200,255,.22);--sky1:#141f48;--sky2:#5a5294;--cloud:#8791c4;--hill1:#38467c;--hill2:#27325f}}
+:root[data-theme=dark]{--bg:#111b3a;--card:rgba(36,50,92,.74);--ink:#eef2ff;--soft:#b4c0e4;--sage:#a9c4ff;--line:rgba(180,200,255,.22);--sky1:#141f48;--sky2:#5a5294;--cloud:#8791c4;--hill1:#38467c;--hill2:#27325f}
+body{background:linear-gradient(var(--sky1),var(--bg) 70%) fixed,var(--bg);min-height:100vh}
+section,.hero,nav{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px}
+.hero{display:block;padding:0;overflow:hidden}.hero div{padding:20px 20px 8px}
+.hero svg{display:block;width:100%;height:auto}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;padding:8px;justify-content:center}
+nav button{border:0;background:transparent}
+#stats{font-weight:600;color:var(--ink)}
+@media(min-width:800px){main{max-width:960px;display:grid;grid-template-columns:180px 1fr;column-gap:16px;align-items:start}.hero{grid-column:2;grid-row:1}#page{grid-column:2}nav{grid-column:1;grid-row:1/span 2;flex-direction:column;align-self:start;min-height:360px;justify-content:start}nav button{text-align:left}}
+:root,:root:not([data-theme=light]),:root[data-theme=light],:root[data-theme=dark]{--bg:#f6e6ee;--card:rgba(255,253,250,.84);--ink:#3b3560;--soft:#655d83;--sage:#8d4f7c;--on:#fff;--line:rgba(120,90,150,.2);color-scheme:light}
+body{background:linear-gradient(#cfc6ea,#f6e6ee 45%,#e3efd9) fixed}
+</style>
+</head>
+<body>
+<main>
+<div class="hero"><div><h1 id="hi"></h1><p id="date"></p><p><input class="word" id="word" aria-label="Word of the year" placeholder="Type your word for 2027"></p><p id="count"></p><p id="stats"></p></div>
+<svg viewBox="0 0 360 190" id="plant" role="img" aria-label="A black cat that walks up a flowery hill as you finish tasks"></svg></div>
+<nav id="nav"></nav>
+<div id="page"></div>
+</main>
+<script>
+const KEY='sr2027';
+let d={word:'',todos:[],habits:['Drink water','10-minute walk','Read 2 pages'].map(t=>({t})),events:[],some:[],days:{}};
+try{Object.assign(d,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const $=i=>document.getElementById(i);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+const now=new Date(),today=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+const day=d.days[today]??={done:[],mood:'',good:''};
+let tab='Today';
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+function list(title,key,opt={}){
+  const s=el('section',{},el('h2',{textContent:title})),ul=el('ul');
+  d[key].forEach((x,i)=>{
+    const lab=el('label');
+    if(opt.check){const on=key=='habits'?day.done.includes(x.t):x.done;
+      lab.append(el('input',{type:'checkbox',checked:!!on,onchange:e=>{
+        if(key=='habits')day.done=e.target.checked?[...day.done,x.t]:day.done.filter(t=>t!=x.t);else x.done=e.target.checked;
+        save();draw()}}))}
+    lab.append((x.date?x.date+'  ':'')+x.t);
+    ul.append(el('li',{},lab,el('button',{textContent:'✕',ariaLabel:'Remove '+x.t,onclick:()=>{d[key].splice(i,1);save();draw()}})))
+  });
+  if(!d[key].length)ul.append(el('p',{textContent:opt.empty}));
+  const text=el('input',{placeholder:opt.hint,ariaLabel:opt.hint}),date=el('input',{type:'date',value:today,ariaLabel:'Date'});
+  const add=()=>{const t=text.value.trim();if(!t)return;d[key].push(opt.date?{t,date:date.value}:{t});if(opt.date)d[key].sort((a,b)=>a.date.localeCompare(b.date));save();draw()};
+  text.onkeydown=e=>{if(e.key=='Enter')add()};
+  const row=el('div',{className:'row'},text);if(opt.date)row.append(date);
+  row.append(el('button',{textContent:'Add',onclick:add}));
+  s.append(ul,row);return s
+}
+function plant(){
+  const todos=d.todos.filter(x=>x.done).length,habits=d.habits.filter(x=>day.done.includes(x.t)).length;
+  const n=todos+habits,total=d.todos.length+d.habits.length,g=total?n/total:0;
+  const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="var(--cloud)"><circle cx="0" cy="0" r="12"/><circle cx="16" cy="-7" r="16"/><circle cx="33" cy="0" r="12"/><rect width="33" height="12"/></g>`;
+  $('plant').innerHTML=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs><rect width="360" height="190" fill="url(#sk)"/>`+Array.from({length:45},(_,i)=>`<circle cx="${(i*83)%360}" cy="${(i*47)%180}" r="${i%7?0.8:1.8}" fill="#fff3cf"/>`).join('')+`<g transform="translate(285 55) rotate(-22)" fill="none"><ellipse rx="55" ry="26" fill="#6a5bd0" opacity=".3"/><ellipse rx="38" ry="16" stroke="#c59be8" stroke-width="3" stroke-dasharray="30 8"/><ellipse rx="22" ry="9" stroke="#f3b6cf" stroke-width="3"/><circle r="6" fill="#ffe3a3"/></g><circle cx="48" cy="58" r="30" fill="#8fa8ee"/><circle cx="38" cy="48" r="7" fill="#6f86d0"/><circle cx="58" cy="70" r="5" fill="#6f86d0"/><circle cx="300" cy="140" r="19" fill="#d9a0d8"/><ellipse cx="300" cy="140" rx="34" ry="7" fill="none" stroke="#f6d3ee" stroke-width="2.5" transform="rotate(-15 300 140)"/>`+cloud(20,185,1.4)+cloud(75,192,1.1)+cloud(310,188,1.5)+`<path d="M180 170C120 130 240 100 180 35" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/><g transform="translate(180 ${150-g*110})"><path d="M-6 24Q0 46 6 24Z" fill="#ffb45e"/><path d="M-9 10L-19 26L-7 22ZM9 10L19 26L7 22Z" fill="#f28ca6"/><path d="M0 -28C16 -12 12 12 8 24H-8C-12 12 -16 -12 0 -28Z" fill="#f4f0ff"/><circle cy="-4" r="6" fill="#6f86d0"/></g>`;
+  const cx=45+g*245,cy=166-g*62;
+  const wave=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const flower=(x,y,c)=>`<path d="M${x} ${y}V190" stroke="#7fa06c" stroke-width="2"/>`+[0,72,144,216,288].map(a=>`<ellipse cx="${x}" cy="${y-5}" rx="3.5" ry="6" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`).join('')+`<circle cx="${x}" cy="${y}" r="3" fill="#f4c64e"/>`;
+  $('plant').innerHTML='<rect width="360" height="190" fill="#2c3b73"/><circle cx="295" cy="38" r="31" fill="#8ea3dc" opacity=".6"/><circle cx="295" cy="38" r="22" fill="#fbe9a0"/>'+[30,80,140,195,235,345].map((x,i)=>`<circle cx="${x}" cy="${14+i*17%40}" r="2.5" fill="#fbe9a0"/>`).join('')+wave('M-20 90C60 20 140 40 120 75S80 70 100 60','#f4c3d5',20)+wave('M-10 112C80 60 150 110 230 75S330 90 380 70','#fbf1ee',30)+'<path d="M0 115Q90 85 180 120T360 100V190H0Z" fill="#c9bbe3"/><path d="M0 145Q90 115 190 148T360 135V190H0Z" fill="#f3c9d8"/><path d="M0 182C90 182 220 118 360 118V190H0Z" fill="#c8dcae"/>'+flower(22,176,'#fff')+flower(120,178,'#f2a8c4')+flower(215,172,'#fff')+flower(322,160,'#f2a8c4')+`<g transform="translate(${cx} ${cy})" fill="#27242e"><ellipse rx="14" ry="9"/><circle cx="11" cy="-10" r="8"/><path d="M5 -14L6 -23L11 -17ZM12 -17L18 -22L18 -13Z"/><path d="M-12 -2Q-24 -6 -19 -19" fill="none" stroke="#27242e" stroke-width="4" stroke-linecap="round"/><path d="M-8 6V15M8 6V15" stroke="#27242e" stroke-width="4"/></g>`;
+  const active=Object.values(d.days).filter(x=>x.done.length);let streak=0;const c=new Date(now);
+  const k=t=>[t.getFullYear(),t.getMonth()+1,t.getDate()].map(v=>String(v).padStart(2,'0')).join('-');
+  if(!d.days[today].done.length)c.setDate(c.getDate()-1);
+  while(d.days[k(c)]?.done.length){streak++;c.setDate(c.getDate()-1)}
+  $('stats').textContent=`🔥 ${streak} day streak   ⭐ ${10*(todos+active.reduce((a,x)=>a+x.done.length,0))} points`;
+  $('count').textContent=total?`${n} of ${total} done`:'Add something small to begin';
+}
+function draw(){
+  $('nav').replaceChildren(...['Today','Calendar','Someday'].map(t=>el('button',{textContent:t,ariaPressed:String(t==tab),onclick:()=>{tab=t;draw()}})));
+  let parts;
+  if(tab=='Today'){
+    const mood=el('section',{},el('h2',{textContent:'How do you feel?'}),el('div',{className:'row'},...['Calm','Happy','Okay','Tired','Low'].map(m=>el('button',{textContent:m,ariaPressed:String(day.mood==m),onclick:()=>{day.mood=m;save();draw()}}))));
+    const good=el('section',{},el('h2',{textContent:'One good thing today'}),el('div',{className:'row'},el('input',{value:day.good,ariaLabel:'One good thing today',placeholder:'Even a tiny one counts',oninput:e=>{day.good=e.target.value;save()}})));
+    parts=[list('To-dos','todos',{check:1,hint:'Add a to-do',empty:'Up to three is plenty.'}),list('Small habits','habits',{check:1,hint:'Add a habit',empty:'Pick one easy habit.'}),mood,good];
+  }else if(tab=='Calendar')parts=[list('Coming up','events',{date:1,hint:'Birthday, plan or bill',empty:'Nothing planned yet.'})];
+  else parts=[list('Someday','some',{hint:'Something to try, visit or learn',empty:'What has made you curious lately?'})];
+  $('page').replaceChildren(...parts);plant();
+}
+const h=now.getHours();
+$('hi').textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}, sweet Jojo`;
+$('date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('word').value=d.word||'Bloom';$('word').oninput=e=>{d.word=e.target.value;save()};
+const bk=el('section',{},el('h2',{textContent:'Backup'}),el('p',{textContent:'Save a copy once a week.'}));
+const pick=el('input',{type:'file',accept:'.json',hidden:true,onchange:async e=>{try{const n=JSON.parse(await e.target.files[0].text());if(!n.days||!n.todos)throw 0;localStorage.setItem(KEY,JSON.stringify(n));location.reload()}catch(x){bk.append(el('p',{textContent:'That file could not be restored.'}))}}});
+bk.append(el('div',{className:'row'},el('button',{textContent:'Save backup',onclick:()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'})),download:'planner-backup-'+today+'.json'});document.body.append(a);a.click();a.remove()}}),el('button',{textContent:'Restore backup',onclick:()=>pick.click()}),pick));
+$('page').after(bk);bk.style.gridColumn='1/-1';
+draw();
+</script>
+</body>
+</html>
